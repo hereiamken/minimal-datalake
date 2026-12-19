@@ -17,8 +17,11 @@ with DAG(
     run_spark_job = BashOperator(
         task_id="run_spark_job",
         bash_command="""
-        docker exec spark-master spark-submit \
-          --master spark://spark-master:7077 \
+        spark-submit \
+          --master spark://mm-datalake-dev-spark-master:7077 \
+          --deploy-mode client \
+          --driver-memory 1g \
+          --executor-memory 1g \
           /opt/airflow/dags/jobs/example_spark_job.py
         """
     )

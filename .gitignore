@@ -37,6 +37,7 @@ airflow_db_data/
 # Ignore built artifacts
 /dist/
 /build/
+/venv/
 
 # Ignore sensitive files
 secrets.yml
